@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FloodGuard AI | Flood Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<!-- =====================================================
+     NAVIGATION BAR
+====================================================== -->
+
+<header class="navbar">
+
+    <div class="logo">
+        🌊 <span>FloodGuard</span> AI
+    </div>
+
+    <nav>
+
+        <a href="#home">Home</a>
+
+        <a href="#predict">
+            Predict Floods
+        </a>
+
+        <a href="#about">
+            About
+        </a>
+
+    </nav>
+
+</header>
+
+
+<!-- =====================================================
+     HERO SECTION
+====================================================== -->
+
+<section class="hero" id="home">
+
+    <div class="hero-overlay">
+
+        <div class="hero-content">
+
+            <div class="tag">
+                AI-POWERED FLOOD EARLY WARNING SYSTEM
+            </div>
+
+            <h1>
+                Predict Flood Risk
+                <span>Before It Happens.</span>
+            </h1>
+
+            <p>
+
+                FloodGuard AI uses a trained
+                K-Nearest Neighbors (KNN) machine
+                learning model to analyze rainfall
+                and cloud-cover conditions and
+                estimate potential flood risk.
+
+            </p>
+
+            <a href="#predict"
+               class="hero-button">
+
+                Start Prediction
+                <span>→</span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     STATISTICS
+====================================================== -->
+
+<section class="stats">
+
+    <div class="stat">
+
+        <h3>KNN</h3>
+
+        <p>
+            Machine Learning Model
+        </p>
+
+    </div>
+
+
+    <div class="stat">
+
+        <h3>5</h3>
+
+        <p>
+            Environmental Inputs
+        </p>
+
+    </div>
+
+
+    <div class="stat">
+
+        <h3>AI</h3>
+
+        <p>
+            Flood Risk Analysis
+        </p>
+
+    </div>
+
+
+    <div class="stat">
+
+        <h3>24/7</h3>
+
+        <p>
+            Web Accessibility
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     PREDICTION SECTION
+====================================================== -->
+
+<section class="prediction-section"
+         id="predict">
+
+    <div class="section-heading">
+
+        <div class="section-tag">
+            REAL-TIME RISK ASSESSMENT
+        </div>
+
+        <h2>
+            Flood Prediction Dashboard
+        </h2>
+
+        <p>
+            Enter the environmental conditions
+            to estimate the current flood risk.
+        </p>
+
+    </div>
+
+
+    <div class="dashboard">
+
+
+        <!-- =================================================
+             INPUT FORM
+        ================================================== -->
+
+        <div class="prediction-card">
+
+            <div class="card-header">
+
+                <div class="card-icon">
+                    📊
+                </div>
+
+                <div>
+
+                    <h3>
+                        Environmental Conditions
+                    </h3>
+
+                    <p>
+                        Enter the values used by
+                        the trained KNN model.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form action="/predict"
+                  method="POST">
+
+
+                <div class="input-grid">
+
+
+                    <!-- CLOUD COVER -->
+
+                    <div class="input-group">
+
+                        <label for="cloud_cover">
+
+                            Cloud Cover Percentage (%)
+
+                        </label>
+
+                        <input
+                            type="number"
+                            id="cloud_cover"
+                            name="cloud_cover"
+                            step="any"
+                            min="0"
+                            max="100"
+                            placeholder="Example: 75"
+                            value="{{ cloud_cover or '' }}"
+                            required>
+
+                    </div>
+
+
+                    <!-- ANNUAL RAINFALL -->
+
+                    <div class="input-group">
+
+                        <label for="annual_rainfall">
+
+                            Annual Rainfall (mm)
+
+                        </label>
+
+                        <input
+                            type="number"
+                            id="annual_rainfall"
+                            name="annual_rainfall"
+                            step="any"
+                            min="0"
+                            placeholder="Example: 1200"
+                            value="{{ annual_rainfall or '' }}"
+                            required>
+
+                    </div>
+
+
+                    <!-- JAN FEB -->
+
+                    <div class="input-group">
+
+                        <label for="jan_feb">
+
+                            Jan–Feb Rainfall (mm)
+
+                        </label>
+
+                        <input
+                            type="number"
+                            id="jan_feb"
+                            name="jan_feb"
+                            step="any"
+                            min="0"
+                            placeholder="Example: 80"
+                            value="{{ jan_feb or '' }}"
+                            required>
+
+                    </div>
+
+
+                    <!-- MARCH MAY -->
+
+                    <div class="input-group">
+
+                        <label for="march_may">
+
+                            March–May Rainfall (mm)
+
+                        </label>
+
+                        <input
+                            type="number"
+                            id="march_may"
+                            name="march_may"
+                            step="any"
+                            min="0"
+                            placeholder="Example: 150"
+                            value="{{ march_may or '' }}"
+                            required>
+
+                    </div>
+
+
+                    <!-- JUNE SEPTEMBER -->
+
+                    <div class="input-group full-width">
+
+                        <label for="june_sep">
+
+                            June–September Rainfall (mm)
+
+                        </label>
+
+                        <input
+                            type="number"
+                            id="june_sep"
+                            name="june_sep"
+                            step="any"
+                            min="0"
+                            placeholder="Example: 900"
+                            value="{{ june_sep or '' }}"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PREDICT BUTTON -->
+
+                <button type="submit"
+                        class="predict-button">
+
+                    <span>🔍</span>
+
+                    Predict Flood Risk
+
+                </button>
+
+            </form>
+
+
+            <!-- ERROR -->
+
+            {% if error %}
+
+            <div class="error-box">
+
+                <div class="error-title">
+                    ⚠ Prediction Error
+                </div>
+
+                <p>
+                    {{ error }}
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- =================================================
+             RESULT CARD
+        ================================================== -->
+
+        <div class="result-card">
+
+
+            {% if result %}
+
+
+                <!-- HIGH RISK -->
+
+                {% if risk == "HIGH" %}
+
+                <div class="result-icon danger">
+
+                    ⚠
+
+                </div>
+
+                <div class="risk-label high">
+
+                    HIGH RISK
+
+                </div>
+
+                <h2>
+                    Flood Risk Detected
+                </h2>
+
+                <p class="result-description">
+
+                    The KNN model indicates that
+                    the supplied environmental conditions
+                    are associated with a potential
+                    flood event.
+
+                </p>
+
+
+                <div class="recommendation danger-recommendation">
+
+                    <strong>
+                        Recommended Action
+                    </strong>
+
+                    <p>
+
+                        Monitor rainfall and water levels.
+                        Consider issuing an early warning
+                        to vulnerable communities and
+                        local authorities.
+
+                    </p>
+
+                </div>
+
+
+                <!-- LOW RISK -->
+
+                {% else %}
+
+                <div class="result-icon safe">
+
+                    ✓
+
+                </div>
+
+                <div class="risk-label low">
+
+                    LOW RISK
+
+                </div>
+
+                <h2>
+                    No Flood Risk Detected
+                </h2>
+
+                <p class="result-description">
+
+                    The KNN model does not currently
+                    classify the supplied environmental
+                    conditions as a flood event.
+
+                </p>
+
+
+                <div class="recommendation safe-recommendation">
+
+                    <strong>
+                        Recommended Action
+                    </strong>
+
+                    <p>
+
+                        Continue monitoring rainfall,
+                        cloud conditions and weather
+                        changes in the region.
+
+                    </p>
+
+                </div>
+
+                {% endif %}
+
+
+                <!-- MODEL CONFIDENCE -->
+
+                {% if probability is not none %}
+
+                <div class="confidence">
+
+                    <div class="confidence-header">
+
+                        <span>
+                            Model Confidence
+                        </span>
+
+                        <strong>
+                            {{ "%.1f"|format(probability) }}%
+                        </strong>
+
+                    </div>
+
+                    <div class="confidence-bar">
+
+                        <div
+                            class="confidence-fill"
+                            style="width: {{ probability }}%">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+
+            {% else %}
+
+
+                <!-- INITIAL STATE -->
+
+                <div class="waiting">
+
+                    <div class="waiting-icon">
+                        🌧️
+                    </div>
+
+                    <h2>
+                        Awaiting Prediction
+                    </h2>
+
+                    <p>
+
+                        Enter the environmental
+                        conditions and click
+
+                        <strong>
+                            Predict Flood Risk
+                        </strong>
+
+                        to receive an AI-based
+                        assessment.
+
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     HOW IT WORKS
+====================================================== -->
+
+<section class="about-section"
+         id="about">
+
+    <div class="section-heading">
+
+        <div class="section-tag">
+            HOW IT WORKS
+        </div>
+
+        <h2>
+            From Weather Data to Early Warning
+        </h2>
+
+        <p>
+            A simple machine learning workflow
+            for flood risk assessment.
+        </p>
+
+    </div>
+
+
+    <div class="steps">
+
+
+        <div class="step">
+
+            <div class="step-number">
+                01
+            </div>
+
+            <h3>
+                Enter Data
+            </h3>
+
+            <p>
+
+                Enter rainfall and cloud-cover
+                observations for the target region.
+
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="step-number">
+                02
+            </div>
+
+            <h3>
+                Preprocess
+            </h3>
+
+            <p>
+
+                The same fitted transformation
+                used during model training
+                prepares the input.
+
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="step-number">
+                03
+            </div>
+
+            <h3>
+                KNN Prediction
+            </h3>
+
+            <p>
+
+                The trained KNN algorithm
+                classifies the environmental
+                conditions.
+
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="step-number">
+                04
+            </div>
+
+            <h3>
+                Take Action
+            </h3>
+
+            <p>
+
+                Use the prediction as an
+                early-warning decision-support
+                signal.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+====================================================== -->
+
+<footer>
+
+    <div>
+
+        <strong>
+            🌊 FloodGuard AI
+        </strong>
+
+        <span>
+            AI-Based Flood Prediction System
+        </span>
+
+    </div>
+
+    <div>
+
+        Powered by
+        <strong>KNN Machine Learning</strong>
+
+    </div>
+
+</footer>
+
+
+</body>
+
+</html>
